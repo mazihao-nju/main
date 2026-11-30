@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拖动 H，观察点 M 的轨迹</title>
+<style>
+:root{color-scheme:light;--ink:#172338;--muted:#68758b;--line:#dce3ed;--blue:#2563eb;--orange:#eb6a43;--green:#16846a;--paper:#f5f7fb}*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:"Microsoft YaHei",system-ui,sans-serif;color:var(--ink)}main{max-width:1080px;margin:32px auto;padding:0 22px}.top{margin:0 0 18px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--blue);font-weight:700}.top h1{font-size:26px;margin:8px 0}.top p{color:var(--muted);margin:0;font-size:14px}.card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 36px #1723380a;overflow:hidden}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}button{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 13px;font:inherit;color:var(--ink);cursor:pointer}button:hover{background:#f4f7ff;border-color:#afc4ef}.toggle{display:flex;align-items:center;gap:7px;font-size:13px;color:#44516a;padding:0 4px}.toggle input{accent-color:var(--blue)}.spacer{flex:1}.status{font-size:13px;color:var(--muted)}.svgwrap{padding:10px 14px 0}svg{display:block;width:100%;height:auto;touch-action:none}.plot-bg{fill:#fbfcfe;stroke:#e7ecf2}.grid{stroke:#e9edf3;stroke-width:1}.axis{stroke:#738197;stroke-width:1.5}.directrix{stroke:#4f5e75;stroke-width:2.5}.geom{stroke:#45546c;stroke-width:2;fill:none}.trace{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.curve{fill:none;stroke:#f1c2b4;stroke-width:2;stroke-dasharray:5 6}.point{stroke:white;stroke-width:3;cursor:grab}.point:active{cursor:grabbing}.label{font-size:17px;font-style:italic;fill:#26354b}.small{font-size:13px;fill:#69768b}.hpoint{fill:var(--blue)}.mpoint{fill:var(--orange)}.fpoint{fill:#222f45}.foot{font-size:13px;color:var(--muted);padding:10px 20px 16px}.explain{margin-top:16px;display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.box{background:white;border:1px solid var(--line);border-radius:14px;padding:16px 18px}.box h2{font-size:15px;margin:0 0 8px}.box p{font-size:13px;color:#526078;line-height:1.8;margin:4px 0}.formula{font-family:Cambria,"Times New Roman",serif;font-size:19px;color:#15233a}.hint{color:var(--blue)!important}@media(max-width:650px){main{margin:18px auto;padding:0 10px}.top h1{font-size:21px}.explain{grid-template-columns:1fr}.bar{gap:7px;padding:11px}.status{width:100%}.svgwrap{padding:4px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="eyebrow">交互几何 · 抛物线的定义</div><h1>拖动 H，观察点 M 的轨迹</h1><p>固定焦点 F 与准线 l。拖动 H，实时构造 M，并高亮它经过的抛物线弧段。</p></header>
+<section class="card"><div class="bar"><button id="clear">清除轨迹</button><button id="reset">重置</button><label class="toggle"><input id="showCurve" type="checkbox" checked>显示预测抛物线</label><span class="spacer"></span><span class="status" id="status">拖动蓝色点 H</span></div>
+<div class="svgwrap"><svg id="scene" viewBox="0 0 900 540" role="img" aria-label="拖动H构造M并显示抛物线轨迹"><rect class="plot-bg" x="42" y="28" width="590" height="480" rx="12"/><g id="grid"></g><g id="axes"></g><path id="curve" class="curve"/><path id="trace" class="trace"/><line id="hm" class="geom"/><line id="fh" class="geom"/><line id="bisector" class="geom"/><path id="rightAngle" fill="none" stroke="#8793a6" stroke-width="1.4"/><g id="labels"></g><circle id="F" r="7" class="point fpoint"/><circle id="H" r="9" class="point hpoint"/><circle id="M" r="8" class="point mpoint"/><text x="665" y="72" class="label" style="font-style:normal;font-weight:700">构造关系</text><text x="665" y="108" class="small">H 在准线 l 上移动</text><text x="665" y="139" class="small">过 H 作 MH ⟂ l</text><text x="665" y="170" class="small">作 FH 的垂直平分线</text><text x="665" y="201" class="small">两线交点为 M</text><line x1="665" y1="229" x2="846" y2="229" stroke="#e2e7ef"/><text x="665" y="267" class="label" style="font-style:normal">当前坐标</text><text id="coords" x="665" y="302" class="small"></text><text x="665" y="347" class="small">焦点 F = (3, 0)</text><text x="665" y="376" class="small">准线 l：x = 0</text><text x="665" y="430" class="small">H 的纵坐标范围：−6 到 6</text><text x="665" y="456" class="small">橙色弧段是 M 经过的范围</text></svg></div><div class="foot">提示：可以用鼠标或触屏拖动 H；橙色弧段按抛物线方程平滑绘出。</div></section>
+<section class="explain"><article class="box"><h2>为什么轨迹是抛物线？</h2><p>H 在直线 l 上，且 MH ⟂ l，所以 MH 是 M 到准线 l 的距离。又因为 M 在 FH 的垂直平分线上，MF = MH。因此，M 到定点 F 的距离等于它到定直线 l 的距离，符合抛物线定义。</p></article><article class="box"><h2>对应的方程</h2><p>本图焦点 F = (3, 0)，准线 l：x = 0。令 H = (0, h)，M = (x, h)，由 MF = MH 得：</p><p class="formula">x = 3/2 + h²/6，　−6 ≤ h ≤ 6</p><p class="hint">焦点在 x 轴上，抛物线顶点为 (3/2, 0)，并关于 x 轴对称。</p></article></section>
+</main>
+<script>
+(()=>{'use strict';
+const svg=document.querySelector('#scene'),NS='http://www.w3.org/2000/svg',S=33,O={x:150,y:268},F={x:3,y:0};
+const els=Object.fromEntries(['grid','axes','curve','trace','hm','fh','bisector','rightAngle','labels','H','M','F','coords','status','showCurve'].map(id=>[id,document.getElementById(id)]));
+const xy=(x,y)=>({x:O.x+x*S,y:O.y-y*S}),world=(p)=>({x:(p.x-O.x)/S,y:(O.y-p.y)/S});
+function add(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);parent.appendChild(e);return e}
+// Plot the directrix and coordinate grid.
+for(let x=-3;x<=14;x++){let p1=xy(x,-7.1),p2=xy(x,7.1);add('line',{x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y,class:x===0?'directrix':'grid'},els.grid);if(x!==0)add('text',{x:p1.x-4,y:xy(x,0).y+18,class:'small'},els.grid).textContent=x}
+for(let y=-7;y<=7;y++){let p1=xy(-3,y),p2=xy(14,y);add('line',{x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y,class:y===0?'axis':'grid'},els.grid);if(y!==0)add('text',{x:xy(0,y).x-17,y:xy(0,y).y+5,class:'small'},els.grid).textContent=y}
+const ltop=xy(0,7.1);add('text',{x:ltop.x+9,y:ltop.y+12,class:'label'},els.axes).textContent='l';let lab=add('text',{x:xy(14,0).x-8,y:xy(14,0).y-10,class:'label'},els.axes);lab.textContent='x';
+let h=4,drag=false,traceRange=null;
+function Mof(hv){return{x:(F.x*F.x+(hv-F.y)**2)/(2*F.x),y:hv}}
+function setLine(el,a,b){const A=xy(a.x,a.y),B=xy(b.x,b.y);el.setAttribute('x1',A.x);el.setAttribute('y1',A.y);el.setAttribute('x2',B.x);el.setAttribute('y2',B.y)}
+function render(){let H={x:0,y:h},M=Mof(h);setLine(els.hm,H,M);setLine(els.fh,F,H);
+// The perpendicular bisector is perpendicular to FH and passes through M.
+const dx=F.x-H.x,dy=F.y-H.y,n=Math.hypot(dx,dy),ux=-dy/n,uy=dx/n;setLine(els.bisector,{x:M.x-ux*8,y:M.y-uy*8},{x:M.x+ux*8,y:M.y+uy*8});
+let hp=xy(H.x,H.y),fp=xy(F.x,F.y),mp=xy(M.x,M.y);for(const [el,p]of [[els.H,hp],[els.F,fp],[els.M,mp]]){el.setAttribute('cx',p.x);el.setAttribute('cy',p.y)}
+const s=11;els.rightAngle.setAttribute('d',`M ${hp.x+s} ${hp.y} L ${hp.x+s} ${hp.y+s} L ${hp.x} ${hp.y+s}`);
+els.labels.replaceChildren();for(const [p,t,dx0,dy0]of [[H,'H',-20,-10],[M,'M',9,-7],[F,'F',9,17]]){let q=xy(p.x,p.y);let tx=add('text',{x:q.x+dx0,y:q.y+dy0,class:'label'},els.labels);tx.textContent=t}
+els.coords.textContent=`H = (0, ${h.toFixed(2)})   M = (${M.x.toFixed(2)}, ${M.y.toFixed(2)})`;
+if(traceRange){const pts=[];for(let i=0;i<=160;i++){const yy=traceRange.lo+(traceRange.hi-traceRange.lo)*i/160;pts.push(xy(Mof(yy).x,yy))}els.trace.setAttribute('d',pts.map((p,i)=>`${i?'L':'M'} ${p.x} ${p.y}`).join(' '))}else els.trace.setAttribute('d','');
+const pts=[];for(let yy=-6.5;yy<=6.5;yy+=.04){let xx=Mof(yy).x;if(xx<=9)pts.push(xy(xx,yy))}els.curve.setAttribute('d',pts.map((p,i)=>`${i?'L':'M'} ${p.x} ${p.y}`).join(' '));els.curve.style.display=els.showCurve.checked?'':'none';
+}
+function pos(evt){const r=svg.getBoundingClientRect();return{x:(evt.clientX-r.left)*900/r.width,y:(evt.clientY-r.top)*540/r.height}}
+els.H.addEventListener('pointerdown',e=>{drag=true;traceRange={lo:h,hi:h};svg.setPointerCapture(e.pointerId);e.preventDefault()});svg.addEventListener('pointermove',e=>{if(!drag)return;const p=world(pos(e));h=Math.max(-6,Math.min(6,p.y));traceRange.lo=Math.min(traceRange.lo,h);traceRange.hi=Math.max(traceRange.hi,h);render()});svg.addEventListener('pointerup',()=>drag=false);svg.addEventListener('pointercancel',()=>drag=false);
+document.querySelector('#clear').addEventListener('click',()=>{traceRange=null;render()});document.querySelector('#reset').addEventListener('click',()=>{h=4;traceRange=null;render()});els.showCurve.addEventListener('change',render);render();
+})();
+</script></body></html>
